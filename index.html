@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'self'"><title>A box for you</title><style>body{margin:0;background:#12363a;color:#f6f7f2;font:18px/1.6 Georgia,serif}main{max-width:34rem;margin:auto;padding:2rem 1.2rem}h1{color:#f2b134;line-height:1.2}input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin:.4rem 0;border-radius:6px;border:0}button{background:#f2b134;color:#12363a;font-weight:bold}details,fieldset{border:1px solid #f2b13488;border-radius:8px;padding:1rem;margin:1rem 0}summary{cursor:pointer;color:#f2b134}p{white-space:pre-wrap}img,video,audio{width:100%;border-radius:6px}</style><main id=m><h1>A box for you</h1><p id=s>Opening…</p></main><script>
+const enc=new TextEncoder();
+const b64=u=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(new Blob([u]))});
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(secret,answer,salt){const m=await crypto.subtle.importKey("raw",enc.encode(secret+"|"+answer.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+const $=id=>document.getElementById(id);
+const add=(p,t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
+(async()=>{
+const secret=location.hash.slice(1);
+if(!secret){$("s").textContent="Tap your card to open this box.";return}
+let d;try{d=await(await fetch("data.txt",{cache:"no-store"})).json()}catch{$("s").textContent="The box is still being filled. Come back soon.";return}
+$("s").textContent=d.q||"";
+const a=add($("m"),"input");a.placeholder="Your answer";a.hidden=!d.q;
+const b=add($("m"),"button","Open the box");
+b.onclick=async()=>{b.textContent="Opening…";try{
+const k=await derive(secret,d.q?a.value:"",unb(d.salt));
+const g=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb(d.iv)},k,unb(d.ct))));
+const m=$("m");m.textContent="";add(m,"h1",g.title);
+for(const r of g.rooms){const x=add(m,"details");add(x,"summary",r.head);add(x,"p",r.text);
+for(const f of r.files){const t=f.startsWith("data:image")?"img":f.startsWith("data:video")?"video":"audio";const e=add(x,t);e.src=f;e.controls=true}}
+}catch{b.textContent="Open the box";$("s").textContent=(d.q||"")+"\nThat didn’t open it. Try again."}}
+})();
+</script>

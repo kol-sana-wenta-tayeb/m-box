@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; connect-src 'self'"><title>Lock the box</title><style>body{margin:0;background:#12363a;color:#f6f7f2;font:18px/1.6 Georgia,serif}main{max-width:34rem;margin:auto;padding:2rem 1.2rem}h1{color:#f2b134;line-height:1.2}input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.7rem;margin:.4rem 0;border-radius:6px;border:0}button{background:#f2b134;color:#12363a;font-weight:bold}details,fieldset{border:1px solid #f2b13488;border-radius:8px;padding:1rem;margin:1rem 0}summary{cursor:pointer;color:#f2b134}p{white-space:pre-wrap}img,video,audio{width:100%;border-radius:6px}</style><main><h1>Lock the box</h1><p>Everything is encrypted on this device. Nothing is saved here, so keep a copy of your writing in your notes app.</p><input id=title placeholder='Title, e.g. Happy birthday'><input id=q placeholder='Secret question (optional, visible to anyone)'><input id=a placeholder='Its answer'><div id=rooms></div><button id=more>Add a section</button><input id=link placeholder='Your old secret link (leave empty the first time)'><button id=go>Lock and download</button><p id=out></p></main><script>
+const enc=new TextEncoder();
+const b64=u=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(new Blob([u]))});
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(secret,answer,salt){const m=await crypto.subtle.importKey("raw",enc.encode(secret+"|"+answer.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+const $=id=>document.getElementById(id);
+function room(){const f=document.createElement("fieldset");f.innerHTML='<input placeholder="Section name, e.g. Open when you’re bored"><textarea rows=5 placeholder="Your message"></textarea><input type=file multiple accept="image/*,audio/*,video/*">';$("rooms").append(f)}
+room();$("more").onclick=room;
+const url=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function photo(f){if(!f.type.startsWith("image"))return url(f);const i=await createImageBitmap(f),s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.82)}
+$("go").onclick=async()=>{try{
+const q=$("q").value.trim(),a=$("a").value;
+if(q&&!a.trim())return $("out").textContent="Add the answer to your question.";
+$("out").textContent="Locking…";
+const rooms=[];for(const f of $("rooms").children){const [h,t,p]=f.children;rooms.push({head:h.value,text:t.value,files:await Promise.all([...p.files].map(photo))})}
+const secret=$("link").value.split("#")[1]||(await b64(crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
+const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await derive(secret,q?a:"",salt),enc.encode(JSON.stringify({title:$("title").value,rooms})));
+const file=JSON.stringify({q,salt:await b64(salt),iv:await b64(iv),ct:await b64(ct)});
+const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([file]));l.download="data.txt";l.click();
+$("out").textContent="Downloaded data.txt ("+(file.length/1e6).toFixed(1)+" MB).\n\nYour secret link, save it now:\n"+new URL("./",location.href).href+"#"+secret;
+}catch(e){$("out").textContent="Couldn’t lock it: "+e.message}};
+</script>
