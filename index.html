@@ -19,5 +19,6 @@ const m=$("m");m.textContent="";add(m,"h1",g.title);
 for(const r of g.rooms){const x=add(m,"details");add(x,"summary",r.head);add(x,"p",r.text);
 for(const f of r.files){const t=f.startsWith("data:image")?"img":f.startsWith("data:video")?"video":"audio";const e=add(x,t);e.src=f;e.controls=true}}
 }catch{b.textContent="Open the box";$("s").textContent=(d.q||"")+"\nThat didn’t open it. Try again."}}
+if(!d.q)b.click();
 })();
 </script>
