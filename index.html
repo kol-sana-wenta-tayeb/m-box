@@ -38,3 +38,15 @@ document.body.append(b);
 a.play().catch(()=>addEventListener("click",start,{once:true}));
 }}).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
+<script>
+new MutationObserver((_,o)=>{
+for(const d of document.querySelectorAll("details")){
+if(d.firstChild.textContent.trim().toLowerCase()!=="do not press")continue;
+o.disconnect();d.hidden=true;
+const lines=["DO NOT PRESS 🚨","ybni oultlk don't press","ytsa dah ana hatet emoji kaman yaani balash","hnhzr baa","khalsana"];
+let n=0;const b=document.createElement("button");
+b.textContent=lines[0];d.before(b);
+b.onclick=()=>{if(++n
+b.remove();d.hidden=false;d.open=true};
+}}).observe(document.getElementById("m"),{childList:true,subtree:true});
+</script>
