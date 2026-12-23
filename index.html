@@ -22,3 +22,19 @@ for(const f of r.files){const t=f.startsWith("data:image")?"img":f.startsWith("d
 if(!d.q)b.click();
 })();
 </script>
+<script>
+new MutationObserver((_,o)=>{
+for(const d of document.querySelectorAll("details")){
+if(d.firstChild.textContent.trim().toLowerCase()!=="music")continue;
+const a=d.querySelector("audio");if(!a)continue;
+o.disconnect();d.hidden=true;document.body.append(a);a.controls=false;a.loop=true;
+const b=document.createElement("button"),start=()=>a.play();
+b.style.cssText="position:fixed;right:1rem;bottom:1rem;width:auto";
+b.textContent="▶ Music";
+a.onplay=()=>b.textContent="⏸ Music";
+a.onpause=()=>b.textContent="▶ Music";
+b.onclick=e=>{e.stopPropagation();removeEventListener("click",start);a.paused?a.play():a.pause()};
+document.body.append(b);
+a.play().catch(()=>addEventListener("click",start,{once:true}));
+}}).observe(document.getElementById("m"),{childList:true,subtree:true});
+</script>
