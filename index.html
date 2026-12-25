@@ -54,7 +54,7 @@ b.remove();d.hidden=false;d.open=true};
 .count{text-align:center;margin:1.5rem 0;padding:1.2rem;border:1px dashed #c4a882;border-radius:8px}
 .count b{display:block;font:italic 3.4rem/1.1 Georgia,serif;color:#FFD966}
 .cake{text-align:center;margin:3rem 0 7rem}
-.candles{display:flex;justify-content:center;align-items:flex-end;gap:14px;position:relative;z-index:1;margin-bottom:-30px}
+.candles{display:flex;justify-content:center;align-items:flex-end;gap:8px;position:relative;z-index:1;margin-bottom:-35px}
 .candles button{all:unset;cursor:pointer;width:22px;display:flex;flex-direction:column;align-items:center}
 .candles canvas{width:44px;height:64px;margin-bottom:-6px;pointer-events:none}
 .candles i{width:9px;border-radius:3px;background:linear-gradient(90deg,#0005,#0000 40%,#fff6 65%,#0003),repeating-linear-gradient(55deg,#fff6e6 0 6px,#d9a441 6px 10px)}
@@ -80,7 +80,7 @@ hint.textContent="Make a wish…";blow.textContent="Blow out the candles";
 const party=()=>{for(let i=0;i<90;i++){const c=el("span");c.style.cssText="position:fixed;z-index:9;top:-12px;width:8px;height:13px;pointer-events:none;left:"+Math.random()*100+"vw;background:"+["#FFD966","#c4a882","#fff6e6","#d98c5f"][i%4];document.body.append(c);
 c.animate([{transform:"none"},{transform:"translate("+(Math.random()*120-60)+"px,105vh) rotate("+Math.random()*900+"deg)"}],{duration:2200+Math.random()*2000,delay:Math.random()*600,fill:"forwards"}).onfinish=()=>c.remove()}};
 const done=()=>{hint.textContent="Happy birthday.";blow.remove();if(stream)stream.getTracks().forEach(t=>t.stop());k.hidden=false;k.open=true;party();if(resume)setTimeout(()=>resume.click(),600)};
-[44,56,50,60,46].forEach((h,n)=>{const b=el("button"),c=el("canvas"),w=el("i");c.width=88;c.height=128;w.style.height=h+"px";b.append(c,w);row.append(b);
+[48,48,48,48,48].forEach((h,n)=>{const b=el("button"),c=el("canvas"),w=el("i");c.width=88;c.height=128;w.style.height=h+"px";b.append(c,w);row.append(b);
 const x=c.getContext("2d");let out=0;
 const flame=(w,h,col,y)=>{x.fillStyle=col;x.beginPath();x.moveTo(44,y-h);x.bezierCurveTo(44+w*.4,y-h*.6,44+w,y-h*.35,44+w*.7,y-h*.08);x.quadraticCurveTo(44,y+h*.12,44-w*.7,y-h*.08);x.bezierCurveTo(44-w,y-h*.35,44-w*.4,y-h*.6,44,y-h);x.fill()};
 const draw=t=>{x.clearRect(0,0,88,128);x.fillStyle="#2a1a08";x.fillRect(42,108,4,14);
@@ -92,7 +92,7 @@ b.onclick=()=>{if(b.className)return;b.className="out";out=performance.now();if(
 let drips="M30 92";for(let i=0;i<10;i++)drips+=" q5 0 6 "+[10,22,8,16,26][i%5]+" q4 8 8 0 q1 -"+[10,22,8,16,26][i%5]+" 6 -"+[10,22,8,16,26][i%5];
 let bits="";for(let i=0;i<46;i++){const X=38+(i*47)%184,Y=121+(i*29)%34;bits+='<rect x="'+X+'" y="'+Y+'" width="6" height="2.4" rx="1.2" fill="'+["#FFD966","#6E4700","#d98c5f"][i%3]+'" transform="rotate('+i*67+" "+X+" "+Y+')"/>'}
 let pipe="";for(let i=0;i<14;i++)pipe+='<circle cx="'+(30+i*15.4)+'" cy="166" r="9" fill="#fff6e6" stroke="#c4a882"/>';
-art.innerHTML='<svg viewBox="0 0 260 190"><defs><linearGradient id="s" x2="1" y2="0"><stop offset="0" stop-opacity=".35"/><stop offset=".35" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-opacity=".35"/></linearGradient></defs><ellipse cx="130" cy="176" rx="128" ry="12" fill="#c4a882"/><ellipse cx="130" cy="172" rx="120" ry="9" fill="#e6d5b8"/><rect x="24" y="92" width="212" height="76" rx="12" fill="#e8c27a"/><rect x="24" y="92" width="212" height="76" rx="12" fill="url(#s)"/>'+bits+'<path d="'+drips+' L230 82 Q230 78 222 78 L38 78 Q30 78 30 84Z" fill="#4a2a0c"/><rect x="56" y="30" width="148" height="56" rx="10" fill="#fff0cf"/><rect x="56" y="30" width="148" height="56" rx="10" fill="url(#s)"/><path d="M56 40 q0 -10 10 -10 h128 q10 0 10 10 q-6 16 -14 2 q-5 26 -14 2 q-8 12 -16 0 q-6 34 -15 2 q-8 14 -17 0 q-6 24 -15 1 q-9 11 -17 0 q-7 22 -16 -1 q-10 14 -16 -6Z" fill="#6E4700"/>'+pipe+'</svg>';
+art.innerHTML='<svg viewBox="0 0 260 190"><defs><linearGradient id="s" x2="1" y2="0"><stop offset="0" stop-opacity=".35"/><stop offset=".35" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-opacity=".35"/></linearGradient></defs><ellipse cx="130" cy="176" rx="128" ry="12" fill="#c4a882"/><ellipse cx="130" cy="172" rx="120" ry="9" fill="#e6d5b8"/><rect x="24" y="92" width="212" height="76" rx="12" fill="#e8c27a"/><rect x="24" y="92" width="212" height="76" rx="12" fill="url(#s)"/>'+bits+'<path d="'+drips+' L230 82 Q230 78 222 78 L38 78 Q30 78 30 84Z" fill="#4a2a0c"/><rect x="56" y="30" width="148" height="56" rx="10" fill="#fff0cf"/><rect x="56" y="30" width="148" height="56" rx="10" fill="url(#s)"/><path d="M56 40 q0 -10 10 -10 h128 q10 0 10 10 q-6 16 -14 2 q-5 26 -14 2 q-8 12 -16 0 q-6 34 -15 2 q-8 14 -17 0 q-6 24 -15 1 q-9 11 -17 0 q-7 22 -16 -1 q-10 14 -16 -6Z" fill="#6E4700"/>'+pipe+'<ellipse cx="130" cy="34" rx="70" ry="7" fill="#7d5410"/></svg>';
 blow.onclick=async()=>{const rec=[...document.querySelectorAll("button")].find(x=>x.textContent.includes("❚❚"));if(rec){resume=rec;rec.click()}
 const ac=new AudioContext();try{stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:false,echoCancellation:false,autoGainControl:false}});await ac.resume();
 const an=ac.createAnalyser(),data=new Float32Array(2048);an.fftSize=2048;ac.createMediaStreamSource(stream).connect(an);blow.hidden=true;hint.textContent="Now blow! (or tap the flames)";
@@ -139,20 +139,32 @@ const b=[...document.querySelectorAll("button")].find(x=>/❚❚|⏸/.test(x.tex
 if(b)b.click();
 },true);
 </script>
+<style>
+.coupons{margin:3rem 0;text-align:center}
+.coupons h2{font:italic 1.8rem Georgia,serif;color:#FFD966;margin:0 0 1.5rem}
+.coupons button.ticket{display:flex;align-items:stretch;width:78%;min-height:96px;padding:0;margin:.4rem 0;border-radius:10px;background:#FFD966;color:#6E4700;opacity:1;transform:rotate(var(--r));animation:bob 3.5s ease-in-out infinite alternate;
+-webkit-mask:radial-gradient(circle 11px at 72px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 72px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket small{width:72px;flex:none;display:flex;align-items:center;justify-content:center;border-right:2px dashed #6E4700;font-size:.7rem;letter-spacing:2px;box-sizing:border-box}
+.ticket span{flex:1;align-self:center;margin:8px;padding:.6rem;border:1px solid #6E470066;border-radius:6px;font-style:italic;font-size:1.05rem}
+.coupons button.ticket.no{opacity:.35;animation:none}
+@keyframes bob{to{transform:translateY(-8px) rotate(calc(var(--r) + 2deg))}}
+</style>
 <script>
-  new MutationObserver((_,o)=>{
-for(const d of document.querySelectorAll("#m details")){
-if(d.firstChild.textContent.trim().toLowerCase()!=="coupons")continue;
-o.disconnect();
-const p=d.querySelector("p"),lines=p.textContent.split("\n").map(x=>x.trim()).filter(Boolean);
-p.textContent="Choose wisely. You only get one.";
-const all=lines.map(line=>{
-const b=document.createElement("button");
-b.textContent=line.replace(/^\*/,"");
-b.style.cssText="background:#6E4700;color:#FFD966;border:2px dashed #FFD966;border-radius:10px";
-b.onclick=()=>{
-for(const x of all){x.disabled=true;if(x!==b)x.style.opacity=.4}
-b.textContent=line.startsWith("*")?"HAHAHA YOU REALLY THOUGHT😂🫵":"Yours: "+b.textContent};
-d.append(b);return b});
-}}).observe(document.getElementById("m"),{childList:true,subtree:true});
+new MutationObserver((_,o)=>{
+const d=[...document.querySelectorAll("#m details")].find(x=>x.firstChild.textContent.trim().toLowerCase()==="coupons");
+if(!d)return;o.disconnect();
+const lines=d.querySelector("p").textContent.split("\n").map(x=>x.trim()).filter(Boolean).sort(()=>Math.random()-.5);
+const box=el("div","coupons"),h=el("h2");h.textContent="Choose your coupon";box.append(h);
+const all=lines.map((line,i)=>{
+const b=el("button","ticket"),stub=el("small"),txt=el("span");
+stub.textContent="№ 0"+(i+1);txt.textContent=line.replace(/^\*/,"");b.append(stub,txt);
+b.style.setProperty("--r",((i%2?1:-1)*(3+Math.random()*7))+"deg");
+b.style[i%2?"marginLeft":"marginRight"]="auto";
+b.style.animationDelay="-"+Math.random()*3+"s";
+b.onclick=()=>{for(const x of all){x.disabled=true;if(x!==b)x.classList.add("no")}
+stub.textContent=line.startsWith("*")?"NOPE":"YOURS";
+if(line.startsWith("*"))txt.textContent="HAHAHA YOU REALLY THOUGHT😂🫵"};
+box.append(b);return b});
+d.replaceWith(box);
+}).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
