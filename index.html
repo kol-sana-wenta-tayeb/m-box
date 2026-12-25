@@ -46,7 +46,7 @@ o.disconnect();d.hidden=true;
 const lines=["DO NOT PRESS 🚨","ybni oultlk don't press","ytsa dah ana hatet emoji kaman yaani balash","hnhzr baa","khalsana"];
 let n=0;const b=document.createElement("button");
 b.textContent=lines[0];d.before(b);
-b.onclick=()=>{if(++n
+b.onclick=()=>{if(++n<lines.length){b.textContent=lines[n];return}
 b.remove();d.hidden=false;d.open=true};
 }}).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
@@ -54,13 +54,11 @@ b.remove();d.hidden=false;d.open=true};
 .count{text-align:center;margin:1.5rem 0;padding:1.2rem;border:1px dashed #c4a882;border-radius:8px}
 .count b{display:block;font:italic 3.4rem/1.1 Georgia,serif;color:#FFD966}
 .cake{text-align:center;margin:3rem 0 7rem}
-.candles{display:flex;justify-content:center;gap:1.3rem}
-.candles button{all:unset;cursor:pointer;width:24px;height:70px;position:relative}
-.candles button:before{content:"";position:absolute;left:8px;bottom:0;width:8px;height:42px;border-radius:3px;background:repeating-linear-gradient(45deg,#FFD966 0 5px,#6E4700 5px 9px)}
-.candles button:after{content:"";position:absolute;left:5px;top:6px;width:14px;height:20px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#FFD966;box-shadow:0 0 18px 6px #FFD96677;animation:flame .5s infinite alternate}
-.candles button.out:after{display:none}
-@keyframes flame{to{transform:scale(.85,1.12) rotate(4deg)}}
-.tier{margin:auto;height:52px;border-radius:10px 10px 3px 3px;background:linear-gradient(#e6d5b8 0 16px,#c4a882 16px 22px,#6E4700 22px)}
+.candles{display:flex;justify-content:center;align-items:flex-end;gap:14px;position:relative;z-index:1;margin-bottom:-30px}
+.candles button{all:unset;cursor:pointer;width:22px;display:flex;flex-direction:column;align-items:center}
+.candles canvas{width:44px;height:64px;margin-bottom:-6px;pointer-events:none}
+.candles i{width:9px;border-radius:3px;background:linear-gradient(90deg,#0005,#0000 40%,#fff6 65%,#0003),repeating-linear-gradient(55deg,#fff6e6 0 6px,#d9a441 6px 10px)}
+.cake svg{display:block;width:100%;max-width:260px;margin:auto}
 button[style*="fixed"]{width:3.8rem!important;height:3.8rem;padding:0;border-radius:50%;font-size:0;box-shadow:0 4px 14px #0008;background:radial-gradient(circle,#3a322b 0 2px,#FFD966 3px 11px,transparent 12px),repeating-radial-gradient(circle,#1d1813 0 3px,#3a322b 3px 4px)}
 button[style*="fixed"].on{animation:spin 3s linear infinite}
 button[style*="fixed"]:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#fff3,transparent 25%,transparent 50%,#fff3,transparent 75%)}
@@ -77,10 +75,31 @@ if(c){const since=new Date(c.querySelector("p").textContent.trim());
 if(!isNaN(since)){c.hidden=true;const box=el("div","count"),num=el("b"),sub=el("span");box.append(num,sub);document.querySelector("#m h1").after(box);
 const tick=()=>{const s=Math.floor((Date.now()-since)/1000);num.textContent=Math.floor(s/86400).toLocaleString();sub.textContent="days of putting up with each other, plus "+Math.floor(s/3600)%24+"h "+Math.floor(s/60)%60+"m "+s%60+"s"};tick();setInterval(tick,1000)}}
 const k=find("cake");
-if(k){const box=el("div","cake"),row=el("div","candles"),hint=el("p");let left=5;hint.textContent="Make a wish, then tap each candle";
-for(let i=0;i<5;i++){const b=el("button");b.onclick=()=>{if(b.className)return;b.className="out";if(!--left){hint.textContent="Happy birthday.";k.hidden=false;k.open=true}};row.append(b)}
-box.append(row);for(const w of [190,250]){const t=el("div","tier");t.style.width=w+"px";box.append(t)}
-k.hidden=true;box.append(hint,k);document.getElementById("m").append(box)}
+if(k){const box=el("div","cake"),row=el("div","candles"),art=el("div"),hint=el("p"),blow=el("button");let left=5,stream,resume;
+hint.textContent="Make a wish…";blow.textContent="Blow out the candles";
+const party=()=>{for(let i=0;i<90;i++){const c=el("span");c.style.cssText="position:fixed;z-index:9;top:-12px;width:8px;height:13px;pointer-events:none;left:"+Math.random()*100+"vw;background:"+["#FFD966","#c4a882","#fff6e6","#d98c5f"][i%4];document.body.append(c);
+c.animate([{transform:"none"},{transform:"translate("+(Math.random()*120-60)+"px,105vh) rotate("+Math.random()*900+"deg)"}],{duration:2200+Math.random()*2000,delay:Math.random()*600,fill:"forwards"}).onfinish=()=>c.remove()}};
+const done=()=>{hint.textContent="Happy birthday.";blow.remove();if(stream)stream.getTracks().forEach(t=>t.stop());k.hidden=false;k.open=true;party();if(resume)setTimeout(()=>resume.click(),600)};
+[44,56,50,60,46].forEach((h,n)=>{const b=el("button"),c=el("canvas"),w=el("i");c.width=88;c.height=128;w.style.height=h+"px";b.append(c,w);row.append(b);
+const x=c.getContext("2d");let out=0;
+const flame=(w,h,col,y)=>{x.fillStyle=col;x.beginPath();x.moveTo(44,y-h);x.bezierCurveTo(44+w*.4,y-h*.6,44+w,y-h*.35,44+w*.7,y-h*.08);x.quadraticCurveTo(44,y+h*.12,44-w*.7,y-h*.08);x.bezierCurveTo(44-w,y-h*.35,44-w*.4,y-h*.6,44,y-h);x.fill()};
+const draw=t=>{x.clearRect(0,0,88,128);x.fillStyle="#2a1a08";x.fillRect(42,108,4,14);
+if(!out){const f=Math.sin(t/90+n*2)*3+Math.sin(t/41+n)*2,g=x.createRadialGradient(44,88,2,44,88,44);g.addColorStop(0,"#ffb3475c");g.addColorStop(1,"#ffb34700");x.fillStyle=g;x.fillRect(0,40,88,88);
+x.filter="blur(2px)";flame(17,62+f*2,"#ff7a18cc",112);flame(12,46+f,"#ffd24a",111);flame(6,26+f/2,"#fffbe6",110);flame(5,10,"#4a7dff99",116);x.filter="none"}
+else{const a=(t-out)/1800;if(a<1){x.strokeStyle="rgba(220,220,220,"+.6*(1-a)+")";x.lineWidth=3+a*5;x.beginPath();x.moveTo(44,106);for(let y=0;y<a*110;y+=6)x.lineTo(44+Math.sin(y/14+t/220)*y/7,106-y);x.stroke()}else if(a>1.1)return}
+requestAnimationFrame(draw)};requestAnimationFrame(draw);
+b.onclick=()=>{if(b.className)return;b.className="out";out=performance.now();if(!--left)done()}});
+let drips="M30 92";for(let i=0;i<10;i++)drips+=" q5 0 6 "+[10,22,8,16,26][i%5]+" q4 8 8 0 q1 -"+[10,22,8,16,26][i%5]+" 6 -"+[10,22,8,16,26][i%5];
+let bits="";for(let i=0;i<46;i++){const X=38+(i*47)%184,Y=121+(i*29)%34;bits+='<rect x="'+X+'" y="'+Y+'" width="6" height="2.4" rx="1.2" fill="'+["#FFD966","#6E4700","#d98c5f"][i%3]+'" transform="rotate('+i*67+" "+X+" "+Y+')"/>'}
+let pipe="";for(let i=0;i<14;i++)pipe+='<circle cx="'+(30+i*15.4)+'" cy="166" r="9" fill="#fff6e6" stroke="#c4a882"/>';
+art.innerHTML='<svg viewBox="0 0 260 190"><defs><linearGradient id="s" x2="1" y2="0"><stop offset="0" stop-opacity=".35"/><stop offset=".35" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-opacity=".35"/></linearGradient></defs><ellipse cx="130" cy="176" rx="128" ry="12" fill="#c4a882"/><ellipse cx="130" cy="172" rx="120" ry="9" fill="#e6d5b8"/><rect x="24" y="92" width="212" height="76" rx="12" fill="#e8c27a"/><rect x="24" y="92" width="212" height="76" rx="12" fill="url(#s)"/>'+bits+'<path d="'+drips+' L230 82 Q230 78 222 78 L38 78 Q30 78 30 84Z" fill="#4a2a0c"/><rect x="56" y="30" width="148" height="56" rx="10" fill="#fff0cf"/><rect x="56" y="30" width="148" height="56" rx="10" fill="url(#s)"/><path d="M56 40 q0 -10 10 -10 h128 q10 0 10 10 q-6 16 -14 2 q-5 26 -14 2 q-8 12 -16 0 q-6 34 -15 2 q-8 14 -17 0 q-6 24 -15 1 q-9 11 -17 0 q-7 22 -16 -1 q-10 14 -16 -6Z" fill="#6E4700"/>'+pipe+'</svg>';
+blow.onclick=async()=>{const rec=[...document.querySelectorAll("button")].find(x=>x.textContent.includes("❚❚"));if(rec){resume=rec;rec.click()}
+const ac=new AudioContext();try{stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:false,echoCancellation:false,autoGainControl:false}});await ac.resume();
+const an=ac.createAnalyser(),data=new Float32Array(2048);an.fftSize=2048;ac.createMediaStreamSource(stream).connect(an);blow.hidden=true;hint.textContent="Now blow! (or tap the flames)";
+let base=0,n=0,hot=0;const timer=setInterval(()=>{if(!left){clearInterval(timer);ac.close();return}an.getFloatTimeDomainData(data);const v=Math.sqrt(data.reduce((a,b)=>a+b*b,0)/data.length);
+if(n++<8){base+=v/8;return}hot=v>Math.max(.09,Math.min(base*3,.3))?hot+1:0;if(hot>2){hot=0;const c=row.querySelector("button:not(.out)");if(c)c.click()}},80)}
+catch{hint.textContent="Tap each flame to blow it out"}};
+box.append(row,art,hint,blow);k.hidden=true;box.append(k);document.getElementById("m").append(box)}
 }).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
 <script>
@@ -115,7 +134,7 @@ finally{if(cam)cam.getTracks().forEach(t=>t.stop())}
 </style>
 <script>
   document.addEventListener("play",e=>{
-if(!e.target.closest("#m"))return;
+if(e.target.muted||!e.target.closest("#m"))return;
 const b=[...document.querySelectorAll("button")].find(x=>/❚❚|⏸/.test(x.textContent));
 if(b)b.click();
 },true);
@@ -125,8 +144,7 @@ if(b)b.click();
 for(const d of document.querySelectorAll("#m details")){
 if(d.firstChild.textContent.trim().toLowerCase()!=="coupons")continue;
 o.disconnect();
-const p=d.querySelector("p"),lines=p.textContent.split("
-").map(x=>x.trim()).filter(Boolean);
+const p=d.querySelector("p"),lines=p.textContent.split("\n").map(x=>x.trim()).filter(Boolean);
 p.textContent="Choose wisely. You only get one.";
 const all=lines.map(line=>{
 const b=document.createElement("button");
