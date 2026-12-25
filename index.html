@@ -83,3 +83,58 @@ box.append(row);for(const w of [190,250]){const t=el("div","tier");t.style.width
 k.hidden=true;box.append(hint,k);document.getElementById("m").append(box)}
 }).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
+<script>
+document.addEventListener("click",async e=>{
+const row=e.target.closest(".candles");
+if(!row||row.dataset.shot||row.querySelector("button:not(.out)"))return;
+row.dataset.shot=1;
+const make=t=>document.createElement(t),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const box=make("div"),title=make("h1"),v=make("video");
+row.parentElement.append(box);box.append(title,v);
+let cam;
+try{
+cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+v.muted=true;v.playsInline=true;v.srcObject=cam;v.style.transform="scaleX(-1)";await v.play();
+box.scrollIntoView({behavior:"smooth"});
+for(const t of ["SMILE","3","2","1"]){title.textContent=t;await wait(1000)}
+const c=make("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+const x=c.getContext("2d");x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);
+const pic=make("img"),save=make("a");pic.src=c.toDataURL("image/jpeg",.9);
+save.href=pic.src;save.download="birthday.jpg";save.textContent="Save this memory";save.style.color="#FFD966";
+v.replaceWith(pic);box.append(save);title.textContent="Perfect.";
+}catch{v.remove();title.textContent="smile anyway"}
+finally{if(cam)cam.getTracks().forEach(t=>t.stop())}
+});
+</script>
+<style>
+  @media(min-width:1150px){
+.count,.cake{position:fixed;top:50%;transform:translateY(-50%);width:260px;max-height:90vh;overflow-y:auto;margin:0}
+.count{left:1.5rem}
+.cake{right:1.5rem;padding-top:1rem}
+}
+</style>
+<script>
+  document.addEventListener("play",e=>{
+if(!e.target.closest("#m"))return;
+const b=[...document.querySelectorAll("button")].find(x=>/❚❚|⏸/.test(x.textContent));
+if(b)b.click();
+},true);
+</script>
+<script>
+  new MutationObserver((_,o)=>{
+for(const d of document.querySelectorAll("#m details")){
+if(d.firstChild.textContent.trim().toLowerCase()!=="coupons")continue;
+o.disconnect();
+const p=d.querySelector("p"),lines=p.textContent.split("
+").map(x=>x.trim()).filter(Boolean);
+p.textContent="Choose wisely. You only get one.";
+const all=lines.map(line=>{
+const b=document.createElement("button");
+b.textContent=line.replace(/^\*/,"");
+b.style.cssText="background:#6E4700;color:#FFD966;border:2px dashed #FFD966;border-radius:10px";
+b.onclick=()=>{
+for(const x of all){x.disabled=true;if(x!==b)x.style.opacity=.4}
+b.textContent=line.startsWith("*")?"HAHAHA YOU REALLY THOUGHT😂🫵":"Yours: "+b.textContent};
+d.append(b);return b});
+}}).observe(document.getElementById("m"),{childList:true,subtree:true});
+</script>
