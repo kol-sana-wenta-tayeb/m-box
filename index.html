@@ -73,7 +73,7 @@ const find=n=>all.find(d=>d.firstChild.textContent.trim().toLowerCase()===n);
 const c=find("counter");
 if(c){const since=new Date(c.querySelector("p").textContent.trim());
 if(!isNaN(since)){c.hidden=true;const box=el("div","count"),num=el("b"),sub=el("span");box.append(num,sub);document.querySelector("#m h1").after(box);
-const tick=()=>{const s=Math.floor((Date.now()-since)/1000);num.textContent=Math.floor(s/86400).toLocaleString();sub.textContent="days of putting up with each other, plus "+Math.floor(s/3600)%24+"h "+Math.floor(s/60)%60+"m "+s%60+"s"};tick();setInterval(tick,1000)}}
+const tick=()=>{const s=Math.floor((Date.now()-since)/1000);num.textContent=Math.floor(s/86400).toLocaleString();sub.textContent="days of trying not to cut you off"+Math.floor(s/3600)%24+"h "+Math.floor(s/60)%60+"m "+s%60+"s"};tick();setInterval(tick,1000)}}
 const k=find("cake");
 if(k){const box=el("div","cake"),row=el("div","candles"),art=el("div"),hint=el("p"),blow=el("button");let left=5,stream,resume;
 hint.textContent="Make a wish…";blow.textContent="Blow out the candles";
@@ -120,7 +120,7 @@ const c=make("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
 const x=c.getContext("2d");x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);
 const pic=make("img"),save=make("a");pic.src=c.toDataURL("image/jpeg",.9);
 save.href=pic.src;save.download="birthday.jpg";save.textContent="Save this memory";save.style.color="#FFD966";
-v.replaceWith(pic);box.append(save);title.textContent="Perfect.";
+v.replaceWith(pic);box.append(save);title.textContent="sexy neik.";
 }catch{v.remove();title.textContent="smile anyway"}
 finally{if(cam)cam.getTracks().forEach(t=>t.stop())}
 });
@@ -168,3 +168,4 @@ box.append(b);return b});
 d.replaceWith(box);
 }).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
+<style>*{-webkit-tap-highlight-color:transparent}summary,button{-webkit-user-select:none;user-select:none}</style>
