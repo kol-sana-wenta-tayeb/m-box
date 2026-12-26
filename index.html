@@ -73,7 +73,7 @@ const find=n=>all.find(d=>d.firstChild.textContent.trim().toLowerCase()===n);
 const c=find("counter");
 if(c){const since=new Date(c.querySelector("p").textContent.trim());
 if(!isNaN(since)){c.hidden=true;const box=el("div","count"),num=el("b"),sub=el("span");box.append(num,sub);document.querySelector("#m h1").after(box);
-const tick=()=>{const s=Math.floor((Date.now()-since)/1000);num.textContent=Math.floor(s/86400).toLocaleString();sub.textContent="days of trying not to cut you off "+Math.floor(s/3600)%24+"h "+Math.floor(s/60)%60+"m "+s%60+"s"};tick();setInterval(tick,1000)}}
+const tick=()=>{const s=Math.floor((Date.now()-since)/1000);num.textContent=Math.floor(s/86400).toLocaleString();sub.textContent="days of trying not to cut you off +"+Math.floor(s/3600)%24+"h "+Math.floor(s/60)%60+"m "+s%60+"s"};tick();setInterval(tick,1000)}}
 const k=find("cake");
 if(k){const box=el("div","cake"),row=el("div","candles"),art=el("div"),hint=el("p"),blow=el("button");let left=5,stream,resume;
 hint.textContent="Make a wish…";blow.textContent="Blow out the candles";
@@ -98,7 +98,7 @@ const ac=new AudioContext();try{stream=await navigator.mediaDevices.getUserMedia
 const an=ac.createAnalyser(),data=new Float32Array(2048);an.fftSize=2048;ac.createMediaStreamSource(stream).connect(an);blow.hidden=true;hint.textContent="Now blow! (or tap the flames)";
 let base=0,n=0,hot=0;const timer=setInterval(()=>{if(!left){clearInterval(timer);ac.close();return}an.getFloatTimeDomainData(data);const v=Math.sqrt(data.reduce((a,b)=>a+b*b,0)/data.length);
 if(n++<8){base+=v/8;return}hot=v>Math.max(.09,Math.min(base*3,.3))?hot+1:0;if(hot>2){hot=0;const c=row.querySelector("button:not(.out)");if(c)c.click()}},80)}
-catch{hint.textContent="Tap each flame to blow it out"}};
+catch{hint.textContent="Blow in the mic or tap each flame to blow it out"}};
 box.append(row,art,hint,blow);k.hidden=true;box.append(k);document.getElementById("m").append(box)}
 }).observe(document.getElementById("m"),{childList:true,subtree:true});
 </script>
